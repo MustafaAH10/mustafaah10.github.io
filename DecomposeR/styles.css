@@ -150,19 +150,19 @@ a {
 }
 
 .hero {
+  container-type: inline-size;
   padding: 34px 32px 26px;
   border-bottom: 1px solid var(--line);
   background: var(--panel);
 }
 
 .hero h1 {
-  max-width: 1100px;
+  max-width: none;
   margin: 0 0 14px;
-  font-size: clamp(1.6rem, 3.2vw, 3.2rem);
+  font-size: min(2rem, 2cqw);
   line-height: 1.05;
   letter-spacing: 0;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
+  white-space: nowrap;
 }
 
 .authors,
@@ -684,6 +684,8 @@ tr.rank-2 {
   }
 
   .hero h1 {
+    white-space: normal;
+    overflow-wrap: anywhere;
     font-size: clamp(1.35rem, 6.2vw, 1.5rem);
     line-height: 1.08;
   }
