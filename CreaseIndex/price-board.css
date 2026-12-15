@@ -1,0 +1,139 @@
+/* Price forecasts share the scorebook's type and paper. */
+.price-board .hero>.actions{gap:20px}
+.price-board .hero .link{min-height:38px}
+@media(min-width:850px){
+ .price-board .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:7px}
+ .price-board .hero>div:first-child{display:contents}
+ .price-board .hero .byline{grid-column:1/-1;grid-row:2;margin:0}
+}
+.px-filters,.px-total,.px-order{display:flex;align-items:center;gap:12px}
+.px-filters{padding:17px 0 0;border-top:2px solid var(--ink)}
+.px-filters select,.px-search input{height:41px}
+.px-search{flex:1;position:relative;min-width:0}
+.px-search svg{position:absolute;top:50%;left:12px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.px-search input[type=search]{width:100%;padding-left:38px;font-weight:480;cursor:text}
+.px-search input::placeholder{color:var(--muted)}
+.px-total{justify-content:space-between;gap:17px;white-space:nowrap;font-size:14px;color:var(--muted)}
+.px-total button{padding:7px 0}
+.px-order,.px-mini{display:none}
+.px-key{margin:15px 0}
+.px-key .key{vertical-align:middle;margin-right:9px}
+
+/* Use the document scrollbar for the whole list, including in narrow panes. */
+.px-ledger{border-block:1px solid var(--ink)}
+.px-ledger .pick{scroll-margin-top:48px}
+.px-ledger table{table-layout:fixed;font-size:15px}
+.px-ledger th,.px-ledger td{padding:10px 8px}
+.px-ledger thead th{padding-block:0;border-color:#b7c4b8}
+.px-ledger thead button{border:0;border-radius:0;padding:0;min-height:44px;gap:4px;font:inherit}
+.px-ledger thead button span:empty{display:none}
+.px-ledger thead button:hover,.px-ledger thead [aria-sort]{color:var(--green)}
+.px-ledger thead button:hover{text-decoration:underline;text-underline-offset:3px}
+.px-ledger thead button:focus-visible{outline-offset:-1px}
+.px-ledger thead .px-contract_prob button{white-space:normal;line-height:1.1;text-align:right}
+.px-ledger .px-lot{width:4.5%;text-align:center}
+.px-ledger .px-player{width:23%;text-align:left}
+.px-ledger .px-contract_prob{width:7.5%}
+.px-ledger .px-base_lakh{width:8%}
+.px-ledger .px-median_lakh{width:9%}
+.px-ledger .px-high_lakh{width:12%}
+.px-ledger .px-interval{padding-inline:1.6%}
+.px-ledger .px-ten_cr_prob{width:7.5%}
+.px-ledger .px-outlay_lakh{width:13%;padding-right:14px}
+.px-axis{display:flex;justify-content:space-between;align-items:center;font:500 11px/1.3 var(--mono);color:var(--muted)}
+.px-axis span{width:0;display:flex;justify-content:center}
+.px-interval svg{display:block;overflow:visible}
+.px-ledger tbody th{position:static;background:none;white-space:normal}
+.px-ledger tbody tr:last-child>*{border-bottom:0}
+.px-ledger tbody tr:focus-within{background:var(--pale)}
+.px-ledger tbody .px-lot{font:500 13px/1.3 var(--mono);color:var(--muted)}
+.px-player .pick{font-size:16px;line-height:1.3;font-weight:680;letter-spacing:-.015em;text-align:left;color:var(--ink);overflow-wrap:anywhere}
+.px-player .pick:hover{color:var(--green)}
+.px-player small{display:block;margin-top:2px;font-size:12.5px;font-weight:450;line-height:1.3}
+.px-prior_only,.px-thin{color:#8a4d16}
+.px-ledger tbody .px-median_lakh{color:var(--green);font-weight:700;font-size:17px}
+.px-ledger tbody .px-outlay_lakh{font-weight:670}
+.px-ledger tbody .px-inactive{font-size:14px;color:#9b3828}
+#px-empty{text-align:center;padding:40px 12px;color:var(--muted)}
+
+@media(max-width:1130px){
+ .price-board .hero>.actions{gap:15px}
+ .px-filters,.px-total{gap:10px}
+ .px-filters select{padding-inline:10px 30px}
+ .px-ledger table{font-size:14px}
+ .px-ledger th,.px-ledger td{padding-inline:5px}
+ .px-ledger thead th{font-size:12px}
+ .px-ledger tbody .px-high_lakh{font-size:13px}
+ .px-ledger .px-outlay_lakh{padding-right:8px}
+ .px-ledger tbody .px-median_lakh,.px-player .pick{font-size:15px}
+ .px-player small{font-size:12px}
+}
+
+/* Reflow into ruled score lines so every estimate stays in the phone viewport. */
+@media screen and (max-width:970px){
+ .px-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+ .px-search{grid-column:1/3}
+ .px-order{display:flex;grid-row:1;grid-column:3;gap:0}
+ .px-order select{flex:1;border-radius:3px 0 0 3px}
+ #px-direction{border-left:0;border-radius:0 3px 3px 0;height:41px;padding:0;width:36px;font-size:19px}
+ .px-total{grid-row:1;grid-column:4}
+ .px-ledger .pick{scroll-margin-top:0}
+ .px-ledger table,.px-ledger tbody{display:block}
+ .px-ledger thead,.px-ledger .px-lot{display:none}
+ .px-ledger tbody tr:not([hidden]){
+  display:grid;grid-template-columns:.75fr .75fr .85fr 1.15fr 1.8fr .8fr;
+  grid-template-areas:"player player player player outlay outlay" "chance base median range rail ten";
+  gap:10px 6px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)
+ }
+ .px-ledger tbody tr>*{border:0;width:auto!important;padding:0!important;text-align:left}
+ .px-ledger tbody .px-player{grid-area:player}
+ .px-ledger tbody .px-median_lakh{grid-area:median}
+ .px-ledger tbody .px-contract_prob{grid-area:chance}
+ .px-ledger tbody .px-base_lakh{grid-area:base}
+ .px-ledger tbody .px-high_lakh{grid-area:range}
+ .px-ledger tbody .px-interval{grid-area:rail;margin-inline:8px}
+ .px-ledger tbody .px-outlay_lakh{grid-area:outlay;text-align:right}
+ .px-ledger tbody .px-ten_cr_prob{grid-area:ten;text-align:right}
+ .px-ledger .px-mini{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+ .px-player small .px-mini{display:inline}
+ .px-player .pick{font-size:17px}
+}
+@media screen and (max-width:770px){
+ .px-filters{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);padding-top:13px}
+ .px-order,.px-total{grid-row:4}
+ .px-order{grid-column:1}
+ .px-total{grid-column:2}
+ .px-ledger tbody tr:not([hidden]){
+  grid-template-columns:1.08fr 1fr 1fr;
+  grid-template-areas:"player player outlay" "range rail median" "base chance ten";
+  gap:8px 4px
+ }
+ .px-ledger tbody .px-contract_prob{text-align:center}
+ .px-ledger tbody .px-median_lakh{text-align:right}
+ .px-filters select{font-size:13px}
+}
+@media screen and (max-width:650px){
+ .price-board .hero{gap:10px;padding-block:19px 13px}
+ .price-board .hero h1{font-size:clamp(26px,8.45vw,39px)}
+ .price-board .hero>.actions{justify-content:space-between;gap:5px}
+ .price-board .hero .btn{padding:8px 10px}
+ .price-board .hero .actions>*{font-size:13px}
+ .px-filters{gap:7px}
+ .px-total{font-size:13px;gap:6px}
+ .px-filters select{padding-inline:8px 22px;background-position:right 6px center;font-size:13px}
+ .px-key{margin-block:12px}
+ .px-ledger tbody td{font-size:14px}
+ .px-ledger tbody .px-high_lakh{font-size:13px}
+}
+@media screen and (max-width:395px){
+ .price-board .hero .btn svg{display:none}
+ .price-board .hero .actions>*,.px-total,.px-total button,.px-filters select,.px-ledger tbody .px-high_lakh{font-size:12px}
+ .px-total,.px-filters select,.px-ledger .px-mini{font-stretch:90%}
+ #px-direction{width:28px}
+ .px-player .pick{font-size:16px}
+}
+@media print{
+ .px-filters{display:none}
+ .px-ledger table,.px-ledger td,.px-ledger th,.px-ledger tbody .px-median_lakh,.px-player .pick,.px-player small{font-size:8pt}
+ .px-ledger td,.px-ledger th{padding:4px 2px}
+}

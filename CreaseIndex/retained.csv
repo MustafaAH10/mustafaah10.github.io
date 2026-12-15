@@ -1,0 +1,183 @@
+﻿row_key,player_id,player,team,role,country,overseas,retention_lakh,coverage,capped,as_of
+4d7f517e,4d7f517e,Akeal Hosein,CSK,SPIN,West Indies,1,200,observed,Capped,2026-12-14
+fcc21ace,fcc21ace,Anshul Kamboj,CSK,PACE,India,0,340,observed,Uncapped,2026-12-14
+b2b4f545,b2b4f545,Ayush Mhatre,CSK,BAT,India,0,30,observed,Uncapped,2026-12-14
+844e79d1,844e79d1,Dewald Brevis,CSK,BAT,South Africa,1,220,observed,Capped,2026-12-14
+cc61ee8f,cc61ee8f,Gurjapneet Singh,CSK,PACE,India,0,220,observed,Uncapped,2026-12-14
+f787e0eb,f787e0eb,Jack Edwards,CSK,AR,Australia,1,300,observed,,2026-12-14
+59559bc2,59559bc2,Jamie Overton,CSK,AR,England,1,150,observed,Capped,2026-12-14
+7b679de5,7b679de5,Kartik Sharma,CSK,WK,India,0,1420,observed,Uncapped,2026-12-14
+50c6bc2b,50c6bc2b,Liam Livingstone,CSK,AR,England,1,600,observed,Capped,2026-12-14
+765a4731,765a4731,Mukesh Choudhary,CSK,PACE,India,0,30,observed,Uncapped,2026-12-14
+efc04be7,efc04be7,Noor Ahmad,CSK,SPIN,Afghanistan,1,1000,observed,Capped,2026-12-14
+2ed569a0,2ed569a0,Rahul Chahar,CSK,SPIN,India,0,520,observed,Capped,2026-12-14
+dee07622,dee07622,Ramakrishna Ghosh,CSK,AR,India,0,30,observed,,2026-12-14
+45a43fe2,45a43fe2,Ruturaj Gaikwad,CSK,BAT,India,0,1800,observed,,2026-12-14
+a4cc73aa,a4cc73aa,Sanju Samson,CSK,WK,India,0,1800,observed,,2026-12-14
+f088b960,f088b960,Sarfaraz Khan,CSK,BAT,India,0,75,observed,Capped,2026-12-14
+a4e37e47,a4e37e47,Shivam Dube,CSK,AR,India,0,1200,observed,Capped,2026-12-14
+7a8bd078,7a8bd078,Shreyas Gopal,CSK,AR,India,0,30,observed,Uncapped,2026-12-14
+cf59b3f0,cf59b3f0,Urvil Patel,CSK,WK,India,0,30,observed,Uncapped,2026-12-14
+84d9c311,84d9c311,Ashutosh Sharma,DC,AR,India,0,380,observed,Uncapped,2026-12-14
+7c3c0337,7c3c0337,Auqib Dar,DC,PACE,India,0,840,observed,,2026-12-14
+2e171977,2e171977,Axar Patel,DC,AR,India,0,1650,observed,,2026-12-14
+d67d5f00,d67d5f00,David Miller,DC,BAT,South Africa,1,200,observed,Capped,2026-12-14
+b17e2f24,b17e2f24,KL Rahul,DC,WK,India,0,1400,observed,Capped,2026-12-14
+68c56d09,68c56d09,Kyle Jamieson,DC,PACE,New Zealand,1,200,observed,Capped,2026-12-14
+f834dcfc,f834dcfc,Lungisani Ngidi,DC,PACE,South Africa,1,200,observed,,2026-12-14
+fb5f69e4,fb5f69e4,Madhav Tiwari,DC,AR,India,0,40,thin,Uncapped,2026-12-14
+2cffab74,2cffab74,Mukesh Kumar,DC,PACE,India,0,800,observed,Capped,2026-12-14
+8b3e9c7c,8b3e9c7c,Prithvi Shaw,DC,BAT,India,0,75,observed,Capped,2026-12-14
+919a3be2,919a3be2,Rishabh Pant,DC,WK,India,0,1500,observed,Capped,2026-12-14
+f89d3b11,f89d3b11,Sameer Rizvi,DC,BAT,India,0,95,observed,Uncapped,2026-12-14
+51ec3919,51ec3919,Tripurana Vijay,DC,SPIN,India,0,30,observed,Uncapped,2026-12-14
+85b3fab2,85b3fab2,Tristan Stubbs,DC,WK,South Africa,1,1000,observed,Capped,2026-12-14
+5ffc0565,5ffc0565,Vipraj Nigam,DC,AR,India,0,50,observed,Uncapped,2026-12-14
+36619795,36619795,Zeeshan Ansari,DC,SPIN,India,0,40,observed,Uncapped,2026-12-14
+c8f5f961,c8f5f961,Anuj Rawat,GT,WK,India,0,30,observed,Uncapped,2026-12-14
+50c09020,50c09020,Ashok Sharma,GT,PACE,India,0,90,observed,Uncapped,2026-12-14
+9a46c4e5,9a46c4e5,Glenn Phillips,GT,AR,New Zealand,1,200,observed,Capped,2026-12-14
+99258814,99258814,Gurnoor Singh Brar,PBKS,PACE,India,0,130,thin,Capped,2026-12-14
+f986ca1a,f986ca1a,Harshal Patel,GT,PACE,India,0,400,observed,Capped,2026-12-14
+0f721006,0f721006,Jason Holder,GT,AR,West Indies,1,700,observed,Capped,2026-12-14
+81049310,81049310,Jayant Yadav,GT,AR,India,0,75,observed,Capped,2026-12-14
+99b75528,99b75528,Jos Buttler,GT,WK,England,1,1575,observed,Capped,2026-12-14
+e62dd25d,e62dd25d,Kagiso Rabada,GT,PACE,South Africa,1,1075,observed,Capped,2026-12-14
+57ca01b3,57ca01b3,Kumar Kushagra,GT,WK,India,0,65,thin,Uncapped,2026-12-14
+025c4400,025c4400,Manav Suthar,GT,SPIN,India,0,30,observed,Uncapped,2026-12-14
+2f49c897,2f49c897,Mohammad Siraj,GT,PACE,India,0,1225,observed,,2026-12-14
+12314277,12314277,Mohd. Arshad Khan,GT,AR,India,0,130,observed,Uncapped,2026-12-14
+3cea23da,3cea23da,Nishant Sindhu,GT,AR,India,0,30,observed,Uncapped,2026-12-14
+85e0cf10,85e0cf10,Prasidh Krishna,GT,PACE,India,0,950,observed,Capped,2026-12-14
+c7a995d3,c7a995d3,R. Sai Kishore,GT,AR,India,0,200,observed,Capped,2026-12-14
+39a2dfa8,39a2dfa8,Rahul Tewatia,GT,AR,India,0,400,observed,Uncapped,2026-12-14
+5f547c8b,5f547c8b,Rashid Khan,GT,SPIN,Afghanistan,1,1800,observed,,2026-12-14
+d5130a30,d5130a30,Sai Sudharsan,GT,BAT,India,0,850,observed,Uncapped,2026-12-14
+b4b99816,b4b99816,Shubman Gill,GT,BAT,India,0,1650,observed,,2026-12-14
+25f7b7d6,25f7b7d6,Tom Banton,GT,WK,England,1,200,observed,Capped,2026-12-14
+f19ccfad,f19ccfad,Washington Sundar,GT,AR,India,0,320,observed,Capped,2026-12-14
+d7017798,d7017798,Angkrish Raghuvanshi,KKR,BAT,India,0,300,observed,Uncapped,2026-12-14
+e4cdf230,e4cdf230,Anukul Roy,KKR,AR,India,0,40,observed,Uncapped,2026-12-14
+eaa76d3c,eaa76d3c,Cameron Green,KKR,AR,Australia,1,2520,observed,Capped,2026-12-14
+bf74b130,bf74b130,Finn Allen,KKR,WK,New Zealand,1,200,observed,Capped,2026-12-14
+77b1aa15,77b1aa15,Harshit Rana,KKR,PACE,India,0,400,observed,,2026-12-14
+5d2eea49,5d2eea49,Kartik Tyagi,KKR,PACE,India,0,30,observed,Uncapped,2026-12-14
+93b4fc78,93b4fc78,Manish Pandey,KKR,BAT,India,0,75,observed,Capped,2026-12-14
+c695b423,c695b423,Prashant Solanki,KKR,SPIN,India,0,30,observed,Uncapped,2026-12-14
+be24ead0,be24ead0,Ramandeep Singh,KKR,AR,India,0,400,observed,Uncapped,2026-12-14
+0a509d6b,0a509d6b,Rinku Singh,KKR,BAT,India,0,1300,observed,Uncapped,2026-12-14
+650d5e49,650d5e49,Rovman Powell,KKR,BAT,West Indies,1,150,observed,Capped,2026-12-14
+d7cdefa9,d7cdefa9,Sarthak Ranjan,KKR,AR,India,0,30,observed,Uncapped,2026-12-14
+saurabh dubey,,Saurabh Dubey,KKR,PACE,India,0,30,prior_only,,2026-12-14
+9d430b40,9d430b40,Sunil Narine,KKR,AR,West Indies,1,1200,observed,,2026-12-14
+4663bd23,4663bd23,Tim Seifert,KKR,WK,New Zealand,1,150,observed,Capped,2026-12-14
+7c3b3b78,7c3b3b78,Vaibhav Arora,KKR,PACE,India,0,180,observed,Uncapped,2026-12-14
+5b7ab5a9,5b7ab5a9,Varun Chakaravarthy,KKR,SPIN,India,0,1200,observed,,2026-12-14
+8e514b4c,8e514b4c,Abdul Samad,LSG,AR,India,0,420,observed,,2026-12-14
+6a26221c,6a26221c,Aiden Markram,LSG,BAT,South Africa,1,200,observed,Capped,2026-12-14
+b483905d,b483905d,Akash Singh,LSG,PACE,India,0,30,observed,Uncapped,2026-12-14
+d8d67045,d8d67045,Akshat Raghuwanshi,LSG,BAT,India,0,220,observed,Uncapped,2026-12-14
+44aac2f0,44aac2f0,Arjun Tendulkar,LSG,AR,India,0,30,observed,Uncapped,2026-12-14
+2d140b79,2d140b79,Arshin Kulkarni,LSG,AR,India,0,30,observed,Uncapped,2026-12-14
+872b03f7,872b03f7,Ayush Badoni,LSG,AR,India,0,400,observed,Uncapped,2026-12-14
+13fc5c6d,13fc5c6d,Digvesh Rathi,LSG,SPIN,India,0,30,observed,,2026-12-14
+989889ff,989889ff,Josh Inglis,LSG,WK,Australia,1,860,observed,Capped,2026-12-14
+8d2c70ad,8d2c70ad,Kuldeep Yadav,LSG,SPIN,India,0,1325,observed,Capped,2026-12-14
+mayank yadav,,Mayank Yadav,LSG,PACE,India,0,1100,prior_only,,2026-12-14
+c33d8116,c33d8116,Mohsin Khan,LSG,PACE,India,0,400,observed,,2026-12-14
+1c84109e,1c84109e,Mukul Choudhary,LSG,AR,India,0,260,observed,,2026-12-14
+3241e3fd,3241e3fd,Nicholas Pooran,LSG,WK,West Indies,1,2100,observed,Capped,2026-12-14
+80b2fb19,80b2fb19,Prince Yadav,LSG,PACE,India,0,30,observed,Uncapped,2026-12-14
+e94915e6,e94915e6,Sam Curran,LSG,AR,England,1,240,observed,Capped,2026-12-14
+f9e6e7ef,f9e6e7ef,Shahbaz Ahmed,LSG,AR,India,0,240,observed,Uncapped,2026-12-14
+244048f6,244048f6,Arshdeep Singh,MI,PACE,India,0,1800,observed,Capped,2026-12-14
+d45c29b1,d45c29b1,Ashwani Kumar,MI,PACE,India,0,30,observed,Uncapped,2026-12-14
+172dff15,172dff15,Corbin Bosch,MI,AR,South Africa,1,75,observed,Uncapped,2026-12-14
+462411b3,462411b3,Jasprit Bumrah,MI,PACE,India,0,1800,observed,,2026-12-14
+e4a0deae,e4a0deae,Mitchell Santner,MI,AR,New Zealand,1,200,observed,Capped,2026-12-14
+fffa744b,fffa744b,Naman Dhir,MI,AR,India,0,525,observed,Uncapped,2026-12-14
+372455c4,372455c4,Quinton de Kock,MI,WK,South Africa,1,100,observed,Capped,2026-12-14
+5b615e7c,5b615e7c,Raghu Sharma,MI,SPIN,India,0,30,observed,,2026-12-14
+ba6b2f91,ba6b2f91,Raj Angad Bawa,MI,AR,India,0,30,observed,Uncapped,2026-12-14
+740742ef,740742ef,Rohit Sharma,MI,BAT,India,0,1630,observed,,2026-12-14
+e66732f8,e66732f8,Ryan Rickelton,MI,WK,South Africa,1,100,observed,Capped,2026-12-14
+1abb78f8,1abb78f8,Shardul Thakur,MI,AR,India,0,200,observed,Capped,2026-12-14
+d014d5ac,d014d5ac,Sherfane Rutherford,MI,AR,West Indies,1,260,observed,Capped,2026-12-14
+271f83cd,271f83cd,Suryakumar Yadav,MI,BAT,India,0,1635,observed,,2026-12-14
+b0482a1d,b0482a1d,Tilak Varma,MI,BAT,India,0,800,observed,,2026-12-14
+9caf69a1,9caf69a1,Will Jacks,MI,AR,England,1,525,observed,Capped,2026-12-14
+8f6dd463,8f6dd463,Azmatullah Omarzai,PBKS,AR,Afghanistan,1,240,observed,Capped,2026-12-14
+e1b9f3a9,e1b9f3a9,Ben Dwarshuis,PBKS,AR,Australia,1,440,observed,Capped,2026-12-14
+fe366f34,fe366f34,Cooper Connolly,PBKS,AR,Australia,1,300,observed,Capped,2026-12-14
+dbe50b21,dbe50b21,Hardik Pandya,PBKS,AR,India,0,1800,observed,,2026-12-14
+harnoor pannu,,Harnoor Pannu,PBKS,BAT,India,0,30,prior_only,Uncapped,2026-12-14
+c05edf8e,c05edf8e,Harpreet Brar,PBKS,AR,India,0,150,observed,Uncapped,2026-12-14
+d9273ee7,d9273ee7,Marcus Stoinis,PBKS,AR,Australia,1,1100,observed,Capped,2026-12-14
+d621b427,d621b427,Musheer Khan,PBKS,AR,India,0,30,observed,Uncapped,2026-12-14
+9418198b,9418198b,Prabhsimran Singh,PBKS,WK,India,0,400,observed,Uncapped,2026-12-14
+b5797845,b5797845,Priyansh Arya,PBKS,BAT,India,0,380,observed,Uncapped,2026-12-14
+26989d80,26989d80,Shashank Singh,PBKS,BAT,India,0,550,observed,,2026-12-14
+85ec8e33,85ec8e33,Shreyas Iyer,PBKS,BAT,India,0,2675,observed,Capped,2026-12-14
+970ddd24,970ddd24,Suryansh Shedge,GT,AR,India,0,100,observed,Capped,2026-12-14
+0494fa6e,0494fa6e,Vishnu Vinod,PBKS,WK,India,0,95,observed,Uncapped,2026-12-14
+54e52590,54e52590,Vyshak Vijaykumar,PBKS,PACE,India,0,180,observed,Uncapped,2026-12-14
+3b53243a,3b53243a,Xavier Bartlett,PBKS,PACE,Australia,1,80,observed,Capped,2026-12-14
+4b31f3a3,4b31f3a3,Yash Thakur,PBKS,PACE,India,0,160,observed,Uncapped,2026-12-14
+57ee1fde,57ee1fde,Yuzvendra Chahal,PBKS,SPIN,India,0,1800,observed,Capped,2026-12-14
+aman rao perala,,Aman Rao Perala,RR,BAT,India,0,30,prior_only,Uncapped,2026-12-14
+133bbd61,133bbd61,Brijesh Sharma,RR,PACE,India,0,30,observed,Uncapped,2026-12-14
+3ff033bb,3ff033bb,Dasun Shanaka,RR,AR,Sri Lanka,1,200,observed,Capped,2026-12-14
+bcf325d2,bcf325d2,Dhruv Jurel,RR,WK,India,0,1400,observed,Uncapped,2026-12-14
+f0af99a7,f0af99a7,Donovan Ferreira,RR,AR,South Africa,1,100,observed,Capped,2026-12-14
+5574750c,5574750c,Jofra Archer,RR,PACE,England,1,1250,observed,Capped,2026-12-14
+60aa2db3,60aa2db3,Lhuan-dre Pretorius,RR,WK,South Africa,1,30,observed,,2026-12-14
+cf0ccafa,cf0ccafa,Manimaran Siddharth,RR,SPIN,India,0,75,observed,Uncapped,2026-12-14
+8cf9814c,8cf9814c,Mohammed Shami,RR,PACE,India,0,800,observed,,2026-12-14
+465aa633,465aa633,Nandre Burger,RR,PACE,South Africa,1,350,observed,Capped,2026-12-14
+df064e1a,df064e1a,Ravi Bishnoi,RR,SPIN,India,0,720,observed,Capped,2026-12-14
+fe93fd9d,fe93fd9d,Ravindra Jadeja,RR,AR,India,0,1400,observed,,2026-12-14
+04a418e8,04a418e8,Riyan Parag,RR,BAT,India,0,1400,observed,Uncapped,2026-12-14
+ce820073,ce820073,Sandeep Sharma,RR,PACE,India,0,400,observed,Capped,2026-12-14
+6b2ff18f,6b2ff18f,Shubham Dubey,RR,BAT,India,0,80,observed,Uncapped,2026-12-14
+92500ad5,92500ad5,Sushant Mishra,RR,PACE,India,0,90,observed,,2026-12-14
+470f446b,470f446b,Vaibhav Sooryavanshi,RR,BAT,India,0,110,observed,Uncapped,2026-12-14
+02dfebbe,02dfebbe,Yash Raj Punja,RR,SPIN,India,0,30,observed,Uncapped,2026-12-14
+6c19c6e5,6c19c6e5,Yashasvi Jaiswal,RR,BAT,India,0,1800,observed,,2026-12-14
+82c10dac,82c10dac,Abhinandan Singh,RCB,PACE,India,0,30,thin,Uncapped,2026-12-14
+2e81a32d,2e81a32d,Bhuvneshwar Kumar,RCB,PACE,India,0,1075,observed,Capped,2026-12-14
+2c25d4f5,2c25d4f5,Devdutt Padikkal,RCB,BAT,India,0,200,observed,Capped,2026-12-14
+dadbdb68,dadbdb68,Jacob Duffy,RCB,PACE,New Zealand,1,200,observed,Capped,2026-12-14
+800d2d97,800d2d97,Jitesh Sharma,RCB,WK,India,0,1100,observed,Capped,2026-12-14
+ff154ecd,ff154ecd,Jordan Cox,RCB,WK,England,1,75,observed,Capped,2026-12-14
+03806cf8,03806cf8,Josh Hazlewood,RCB,PACE,Australia,1,1250,observed,Capped,2026-12-14
+kanishk chouhan,,Kanishk Chouhan,RCB,AR,India,0,30,prior_only,Uncapped,2026-12-14
+5b8c830e,5b8c830e,Krunal Pandya,RCB,AR,India,0,575,observed,Capped,2026-12-14
+ee1b6c27,ee1b6c27,Nuwan Thushara,RCB,PACE,Sri Lanka,1,160,observed,Capped,2026-12-14
+3d284ca3,3d284ca3,Phil Salt,RCB,WK,England,1,1150,observed,Capped,2026-12-14
+c740ea83,c740ea83,Rajat Patidar,RCB,BAT,India,0,1100,observed,Uncapped,2026-12-14
+b8527c3d,b8527c3d,Rasikh Dar,RCB,PACE,India,0,600,observed,,2026-12-14
+c5aef772,c5aef772,Romario Shepherd,RCB,AR,West Indies,1,150,observed,Capped,2026-12-14
+9440ef41,9440ef41,Suyash Sharma,RCB,SPIN,India,0,260,observed,Uncapped,2026-12-14
+f1f99156,f1f99156,Tim David,RCB,BAT,Australia,1,300,observed,Capped,2026-12-14
+a24be938,a24be938,Venkatesh Iyer,RCB,AR,India,0,700,observed,Capped,2026-12-14
+vicky ostwal,,Vicky Ostwal,RCB,SPIN,India,0,30,prior_only,Uncapped,2026-12-14
+ba607b88,ba607b88,Virat Kohli,RCB,BAT,India,0,2100,observed,,2026-12-14
+7210d461,7210d461,Yash Dayal,RCB,PACE,India,0,500,observed,Uncapped,2026-12-14
+f29185a1,f29185a1,Abhishek Sharma,SRH,AR,India,0,1400,observed,Uncapped,2026-12-14
+a3b0600d,a3b0600d,Aniket Verma,SRH,BAT,India,0,30,observed,Uncapped,2026-12-14
+cad40f5e,cad40f5e,Brydon Carse,SRH,PACE,England,1,100,observed,Capped,2026-12-14
+5750bcb4,5750bcb4,Eshan Malinga,SRH,PACE,Sri Lanka,1,120,observed,Uncapped,2026-12-14
+25228673,25228673,Harsh Dubey,SRH,AR,India,0,30,observed,Uncapped,2026-12-14
+235c2bb6,235c2bb6,Heinrich Klaasen,SRH,WK,South Africa,1,2300,observed,Capped,2026-12-14
+752f7486,752f7486,Ishan Kishan,SRH,WK,India,0,1125,observed,Capped,2026-12-14
+a2f46292,a2f46292,Khaleel Ahmed,SRH,PACE,India,0,480,observed,,2026-12-14
+krains fuletra,,Krains Fuletra,SRH,AR,India,0,30,prior_only,Uncapped,2026-12-14
+9eb1455b,9eb1455b,Nathan Ellis,SRH,PACE,Australia,1,200,observed,Capped,2026-12-14
+aad0c365,aad0c365,Nitish Kumar Reddy,SRH,AR,India,0,600,observed,Uncapped,2026-12-14
+ded9240e,ded9240e,Pat Cummins,SRH,PACE,Australia,1,1800,observed,Capped,2026-12-14
+ece7b6b3,ece7b6b3,Praful Hinge,SRH,PACE,India,0,30,observed,,2026-12-14
+280fff14,280fff14,Sakib Hussain,SRH,PACE,India,0,30,observed,Uncapped,2026-12-14
+d7423da1,d7423da1,Salil Arora,SRH,WK,India,0,150,observed,Uncapped,2026-12-14
+7b44eb3e,7b44eb3e,Shivang Kumar,SRH,AR,India,0,30,observed,Uncapped,2026-12-14
+c1e53c3f,c1e53c3f,Smaran Ravichandran,SRH,BAT,India,0,30,observed,,2026-12-14
+ce794613,ce794613,T. Natarajan,SRH,PACE,India,0,500,observed,Capped,2026-12-14

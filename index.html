@@ -358,6 +358,13 @@
         font-size: 12px;
       }
 
+      @media (min-width: 981px) {
+        .sidebar {
+          max-height: calc(100vh - 58px);
+          overflow-y: auto;
+        }
+      }
+
       @media (max-width: 980px) {
         .layout {
           grid-template-columns: 1fr;
@@ -511,6 +518,17 @@
               </div>
               <span class="projectArrow">open</span>
             </a>
+            <a class="projectCard" href="/CreaseIndex/">
+              <div>
+                <div class="projectMeta">Interactive · Cricket Analytics</div>
+                <h3>Crease Index</h3>
+                <p class="muted">
+                  Explore 2027 IPL auction forecasts for 280 players and see how match context changes the value
+                  of each delivery across 19 seasons.
+                </p>
+              </div>
+              <span class="projectArrow">open</span>
+            </a>
           </div>
         </section>
 
@@ -656,6 +674,10 @@
           <a class="sidebarProject" href="/RouteBenchSG/">
             <h4>RouteBenchSG</h4>
             <p>Singapore visual route-choice benchmark with a full dataset viewer.</p>
+          </a>
+          <a class="sidebarProject" href="/CreaseIndex/">
+            <h4>Crease Index</h4>
+            <p>IPL auction prices and player impact across 19 seasons of ball-by-ball data.</p>
           </a>
         </div>
       </aside>
