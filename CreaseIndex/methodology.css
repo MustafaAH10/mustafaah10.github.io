@@ -122,6 +122,40 @@
 .m-step{border-top:1px solid var(--ink);padding-top:10px;counter-increment:ms}
 .m-step b:before{content:counter(ms,decimal-leading-zero);color:var(--rust);font:500 12px var(--mono);margin-right:8px}
 .m-step p{font-size:14px;color:var(--muted)}
+#method-assumptions{scroll-margin-top:54px}
+#m-guide #method-assumptions h4{margin:14px 0 4px}
+#m-guide #m-reference-line{max-width:86ch;font-size:17px}
+#m-guide #method-assumptions .m-columns{grid-template-rows:auto auto auto;row-gap:0}
+#m-guide #method-assumptions .m-columns>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-self:stretch}
+#m-guide #m-all-ranks{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+@media screen{
+ #m-scenarios:not(.m-show-all) tbody tr:nth-child(n+6){display:none}
+ #m-scenarios:not(.m-show-all) tbody tr:nth-child(5)>*{border-bottom-color:var(--ink)}
+}
+#m-guide #method-assumptions .m-columns p{margin:5px 0 14px;font-size:15px}
+#m-guide #method-assumptions .m-columns .m-fine{font-size:14px;margin:12px 0 0}
+#m-guide .m-effects,#m-wicket-map table{font-size:14px;font-variant-numeric:tabular-nums;break-inside:avoid}
+#m-guide :is(.m-effects,#m-wicket-map) th{position:static;z-index:auto;white-space:normal}
+#m-guide :is(.m-effects,#m-wicket-map) tbody th{background:none;color:var(--ink);font-weight:520;font-size:inherit}
+#m-guide .m-effects :is(th,td){padding:9px 7px}
+#m-guide .m-effects tbody tr:last-child th{border-bottom-color:var(--ink)}
+#m-guide .m-effects tbody tr:hover{background:var(--tint)}
+#m-guide .m-effects td{font:500 13px var(--mono);letter-spacing:-.035em}
+.m-diff{display:flex;align-items:center;justify-content:flex-end;gap:7px}
+.m-diff i{width:clamp(40px,6vw,86px);background:linear-gradient(90deg,transparent calc(50% - .5px),#7f9288 calc(50% - .5px),#7f9288 calc(50% + .5px),transparent calc(50% + .5px));height:15px;position:relative}
+.m-diff i:after{content:"";position:absolute;left:50%;width:var(--amount);top:3px;height:9px;background:var(--green)}
+.m-diff .m-loss:after{left:auto;right:50%;background:var(--rust)}
+.m-weights{display:grid;gap:6px;font-size:14px;line-height:1.4;padding:3px 0 8px}
+.m-weights div{display:grid;align-items:center;grid-template-columns:76px 1fr 56px;gap:8px}
+.m-weights i{height:9px;background:var(--green)}
+.m-weights b{text-align:right;font:500 13px var(--mono)}
+#m-wicket-map table{text-align:center;table-layout:fixed}
+#m-wicket-map :is(th,td){padding:1px;border:none}
+#m-wicket-map thead th{padding-block:7px}
+#m-wicket-map :is(th,td):first-child{text-align:center}
+#m-wicket-map button{width:100%;border:none;border-radius:0;font:500 13px var(--mono);background:rgba(0,101,73,var(--shade));padding:10px 0}
+#m-wicket-map button:hover,#m-wicket-map button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+#m-wicket-map button:focus-visible{outline-offset:-3px}
 @media(max-width:1030px){
  .m-spread,.m-columns{gap:25px}
  .m-figure{padding:15px}
@@ -131,6 +165,8 @@
  .m-menu a{font-size:14px}
 }
 @media(max-width:870px){
+ #m-guide #method-assumptions .m-columns>div{display:block}
+ #m-guide #method-assumptions .m-columns{gap:6px}
  .m-spread,.m-columns{grid-template-columns:100%}
  .m-menu{gap:12px;justify-content:space-between}
  .m-menu span{display:none}
@@ -148,6 +184,12 @@
  #m-guide .m-columns h4:first-child{margin-top:0}
 }
 @media(max-width:610px){
+ #m-guide #m-reference-line{font-size:16px}
+ #m-guide .m-effects :is(th,td),#m-guide .m-effects tbody th{padding:9px 4px;font-size:12px}
+ #m-guide .m-effects th:first-child{width:44%}
+ #m-wicket-map button{font-size:12px;letter-spacing:-.04em}
+ #m-wicket-map thead th{font-size:11px}
+ .m-diff i{display:none}
  #m-guide #m-print,.m-extended{display:none}
  #m-guide .m-mast{display:block;padding-bottom:12px}
  .m-tools{margin:9px 0 0;align-items:flex-start}
@@ -181,6 +223,7 @@
  .m-facts dd{font-size:14px}
 }
 @media print{
+ #m-guide #m-all-ranks{display:none}
  .m-menu,.m-tools,.m-instruments,.m-sim-controls,.m-figure input,#m-guide .actions{display:none}
  #m-guide .m-part{break-before:auto}
  .m-spread,.m-columns,.m-switches{display:block}

@@ -46,15 +46,52 @@ const Methodology=(()=>{
    <div class="m-aside">${sign(rr)} runs ÷ ${fmt(q.rpw)} runs per win</div>
    ${tally([["Batting WAR",sign(p.batWar,3)],["Bowling WAR",sign(p.bowlWar,3)],["Career to "+p.year,sign(p.career,3)]])}
    <p class="m-fine">${p.band?`90% match-resampling range <b>${fmt(p.band[0],3)} to ${fmt(p.band[1],3)}</b>.`:"Fewer than five games, so no resampling range is shown."}
-   ${q.mask===MAX?"":`Change from all factors <b>${sign(p.war-p.full,3)} wins</b>.`}</p>`;
+   ${q.mask===MAX?"":`Change from all factors <b>${sign(p.war-p.full,3)} wins</b>.`} <a href="#method-assumptions">Compare assumptions ↓</a></p>`;
  }
  function switches(){
   return `<div class="m-switch-row"><span id="m-state" role="status"></span>
      <div class="actions"><button class="link" data-m-all="1">All factors</button><button class="link" data-m-all="0">No factors</button></div></div>
-   <p class="m-fine">The number on the right is the change in WAR if you flip just that switch. These settings affect this worked example only.</p>
+   <p class="m-fine">Each number shows the change in WAR from flipping that switch alone. The first eleven switches change the expected performance on each ball. The last sets the price of a wicket. Your selection only affects this guide.</p>
    <div class="m-switches">${db.factors.map(([k,n],i)=>`<label class="m-choice">
     <input type="checkbox" data-m-factor="${i}" ${used&(1<<i)?"checked":""}><span><strong>${esc(k)}</strong><small>${esc(n)}</small></span>
     <b id="m-shift-${i}"></b></label>`).join("")}</div>`;
+ }
+ // Change the reference for the entire league before comparing a player's position.
+ function rerank(q,[bat,bowl]){
+  const shift=r=>+((r.speed+r.survival+r.contain+r.strike-bat*r.faced-bowl*r.bowled)/q.rpw).toFixed(6);
+  const war=shift(q.current);
+  return {war,rank:1+q.ranking.filter(r=>shift(r)>war).length};
+ }
+ function comparisons(title,rows,base,limit){
+  return `<table class="m-effects" aria-label="${title}">
+   <thead><tr><th scope="col">${title}</th><th scope="col">Wins</th><th scope="col">Change</th><th scope="col">Rank</th></tr></thead>
+   <tbody>${rows.map(([name,r])=>{
+    const d=r.war-base.war;
+    return `<tr><th scope="row">${name}</th><td>${sign(r.war,3)}</td><td><span class="m-diff">
+     <i aria-hidden="true" style="--amount:${50*Math.abs(d)/limit}%" class="${d<0?"m-loss":""}"></i>
+     ${Math.abs(d)<.0005?"0.000":sign(d,3)}</span></td><td>${r.rank}</td></tr>`;
+   }).join("")}</tbody></table>`;
+ }
+ function sensitivity(q){
+  const p=q.current,y=p.year,b=guide.benchmarks,rank=1+q.ranking.filter(r=>r.war>p.war).length;
+  const average=rerank(q,[0,0]),base={war:p.war,rank};
+  const alternatives=[["20th percentile",b.lower[y]],["30th percentile",b.higher[y]],["No extra balls",b.raw[y]],
+    ["60 extra balls",b.stronger[y]]].map(([k,rates])=>[k,rerank(q,rates)]);
+  alternatives.push(["League average",average]);
+  const changes=q.switches.map((row,j)=>[j===11?(q.mask&2048?"Flat 10-run wicket":"Variable wicket value"):
+    (q.mask&(1<<j)?"Off · ":"On · ")+esc(db.factors[j][0]),row,j])
+    .sort((a,b)=>Math.abs(b[1].war-p.war)-Math.abs(a[1].war-p.war));
+  const swing=changes[0],where=swing[1].rank;
+  const span=y===2009?"2008":`${Math.max(2008,y-3)}–${y-1}`;
+  const pool=y===2008?"With no earlier IPL seasons, the first four rows use the starting rate of −0.15 runs per ball.":`The first four rows use ${span} player records. Each changes one assumption. The last sets both replacement rates to zero and measures wins above average.`;
+  const action=swing[2]===11?(q.mask&2048?"Pricing every wicket at ten runs":"Using the fitted wicket curve"):
+   `Switching ${q.mask&(1<<swing[2])?"off":"on"} “${esc(db.factors[swing[2]][0])}”`;
+  $("m-reference-name").textContent=`${p.player} · ${y} · ${count(q.mask)} of 12 factors`;
+  $("m-reference-line").innerHTML=`${esc(p.player)} ranks <b>${rank} of ${q.ranking.length}</b> with <b>${sign(p.war,3)} WAR</b>. That includes <b>${sign(average.war,3)}</b> wins relative to average and <b>${sign(p.war-average.war,3)}</b> for the gap between average and replacement.`;
+  const limit=Math.max(.001,...[...alternatives,...changes].map(([,r])=>Math.abs(r.war-p.war)));
+  $("m-floors").innerHTML=comparisons("Benchmark",alternatives,base,limit)+`<p class="m-fine">${pool}</p>`;
+  $("m-scenarios").innerHTML=comparisons("Factor change",changes,base,limit)+
+   `<p class="m-fine">${Math.abs(swing[1].war-p.war)<.0005?"No single switch changes the estimate by 0.0005 wins or more.":`${action} has the largest effect. It takes the estimate to <b>${sign(swing[1].war,3)} WAR</b> and ${where===rank?"leaves the rank unchanged":"moves the player to rank "+where}.`} The effects overlap, so their changes do not add up.</p>`;
  }
  function warChapter(){
   const picker=`<div class="m-instruments"><label>Player<select id="m-player">${db.players.map(([id,n])=>opt(id,n,example)).join("")}</select></label>
@@ -62,6 +99,20 @@ const Methodology=(()=>{
   return sectionOf(0,heading(0,"Wins above replacement",picker)+`
    <div class="m-spread"><div id="m-war-read" aria-live="polite"></div><figure class="m-figure" id="m-war-bars"></figure></div>
    ${more('Change the 12 factors and recalculate WAR <span class="m-extended" id="m-toggle-title"></span>',switches())}
+   <div id="method-assumptions" class="m-rule">
+    <div class="m-legend"><span>Assumptions</span><span id="m-reference-name" class="m-unit"></span></div>
+    <h3>What changes the ranking?</h3>
+    <p id="m-reference-line"></p>
+    <div class="m-columns">
+     <div><h4>Change the replacement player</h4>
+      <p>We use the 25th percentile as a stand-in for a fringe IPL player and add 30 average balls to steady short records. Both are modelling choices. A weaker replacement gives the same performance more credit.</p>
+      <div id="m-floors"></div></div>
+     <div><h4>Change one match factor</h4>
+      <p>Each row flips one switch for the whole league and recalculates the standings. The replacement rates stay fixed. The biggest changes in the selected player’s WAR come first.</p>
+      <div><div id="m-scenarios"></div><button id="m-all-ranks" class="link" aria-expanded="false" aria-controls="m-scenarios">Show all 12 changes</button></div></div>
+    </div>
+    <p class="m-fine">Each change is relative to the current selection. Players tied to six decimal places share a rank. <a href="#method-war">Change the player, season or factors ↑</a></p>
+   </div>
    <div class="m-columns m-rule"><div>
     <h3>What would a replacement have done?</h3>
     <p>Give a replacement player the same deliveries in the same circumstances. Value the difference in runs, then convert the season total to marginal wins. Negative seasons reduce a career total. A win here is a unit of estimated contribution, so it can be fractional.</p>
@@ -81,11 +132,15 @@ const Methodology=(()=>{
     <p><b>Bowling.</b> Subtract actual charge <i>a</i> from expected charge <i>xC</i>. Compare credited wickets <i>k</i> with expected wickets <i>xW</i>. A run-out costs the batter a wicket but earns the bowler none. Wides and no-balls count against the bowler. Byes, leg byes and penalties do not.</p>
     <p class="m-fine">Batting and bowling use different expectations. These estimates do not form a zero-sum split of the match result.</p>
    </div></div>
-   ${more("How we estimate the replacement rate and the value of a win",`
+   ${more("Why the 25th percentile, 30 extra balls and a different runs-per-win figure each season?",`
     <div class="m-columns"><div><h3>Who counts as replacement?</h3>
     <p>Build two pools from up to three preceding seasons. Each player-season with a positive workload contributes once per relevant discipline. Let <i>A</i> be its full-factor runs above average and <i>n</i> its number of balls.</p>
     ${eq("03   /   Lower quartile of shrunk player rates","ρ<sub>d,y</sub> = min(0, Q<sub>0.25</sub>("+frac("A<sub>d</sub>","n<sub>d</sub> + 30")+"))")}
-    <p>Thirty extra balls of zero advantage shrink short spells toward average. The lower quartile stands for an attainable fringe player. The initial rate is −0.15 in each discipline. Switching factors leaves both floors fixed.</p>
+    <p>Adding average balls pulls an extreme rate toward zero. A batter ten runs below average after five balls goes from −2.00 to −0.29 runs per ball. A batter thirty below average after 300 balls barely moves, from −0.100 to −0.091.</p>
+    ${eq("Weight on the observed rate",frac("A","n + 30")+" = "+frac("A","n")+" × "+frac("n","n + 30"))}
+    <div class="m-weights">${[5,15,30,100,300,600].map(n=>`<div><span>${n} balls</span><i aria-hidden="true" style="width:${100*n/(n+30)}%"></i><b>${pc(n/(n+30))}</b></div>`).join("")}</div>
+    <p>This adjustment applies only to players in the reference pool. The player being scored keeps every run of observed performance. With no prior seasons, the model starts at −0.15 per ball in both disciplines.</p>
+    <p>Batting and bowling have separate benchmarks. Availability, nationality and role could make an actual replacement harder to find, especially for a domestic wicketkeeper or death bowler. These constraints enter squad decisions separately.</p>
     <p>A career is the sum of season WAR. Using a single conversion on all career runs would give the wrong weight to different scoring eras.</p></div>
     <div><h3>How many runs buy a win?</h3>
     <p>Use earlier, decided 20-over IPL matches with a known first-innings score. Exclude ties and matches with revised methods. Subtract the overall mean and venue and year offsets from the score to get <i>z</i>. The offsets shrink toward zero with 35 and 25 extra matches respectively.</p>
@@ -101,11 +156,14 @@ const Methodology=(()=>{
   const p=q.current,[a,b]=q.floors;
   $("m-war-read").innerHTML=warReading(q);
   $("m-war-bars").innerHTML=warBars(q);
+  sensitivity(q);
   $("m-season-math").innerHTML=eq(esc(p.player)+"   /   "+p.year+" in runs",
    `R<sub>bat</sub> ≈ ${fmt(p.speed)} ${term(p.survival)} ${term(-a*p.faced)} ≈ <b>${fmt(p.batWar*q.rpw)}</b>`,
    `R<sub>bowl</sub> ≈ ${fmt(p.contain)} ${term(p.strike)} ${term(-b*p.bowled)} ≈ <b>${fmt(p.bowlWar*q.rpw)}</b>`)+
    `<p class="m-fine">Replacement per ball in ${p.year} &nbsp;·&nbsp; batting ${fmt(a,4)} &nbsp;·&nbsp; bowling ${fmt(b,4)}. Displayed terms are rounded.</p>`;
-  $("m-win-sample").innerHTML=`<p class="m-fine">${p.year} uses ${nf(guide.resources[p.year].win_fit_matches)} earlier matches and ${fmt(q.rpw,3)} runs per win.</p>`;
+  const years=Object.keys(guide.resources).map(Number).filter(y=>y<=p.year).slice(-5);
+  $("m-win-sample").innerHTML=`<p>In ${p.year}, one additional run is worth about <b>${fmt(100/q.rpw,3)} percentage points</b> of win probability on average. A particular delivery can carry much more or less weight.</p>`+
+   table(["Season","Prior matches","Runs / win"],years.map(y=>[y,nf(guide.resources[y].win_fit_matches),fmt(guide.resources[y].runs_per_win)]));
   $("m-state").textContent=`${count(q.mask)} of 12 active · ${sign(p.war,3)} WAR · ${sign(p.war-p.full,3)} vs all`;
   q.toggle.forEach((v,i)=>{$("m-shift-"+i).textContent=sign(v,4)});
   $("m-toggle-title").textContent=`${count(q.mask)} of 12 factors active · ${sign(p.war,3)} WAR`;
@@ -119,6 +177,7 @@ const Methodology=(()=>{
     "u = clip((B − ℓ) / 120, 0, 1)",
     "c<sub>t</sub> = a<sub>h</sub> u<sup>0.72</sup> + b<sub>h</sub> u<sup>1.45</sup>")}
    <p><i>B</i> is the legal balls left before the event, <i>ℓ</i> is 1 for a legal ball and 0 otherwise, and <i>h</i> is wickets in hand before the dismissal. Both innings use this cost. A wide consumes no legal ball. Turning off the last WAR factor fixes the cost at ten runs.</p>
+   <p>We chose the powers <b>0.72</b> and <b>1.45</b> to allow two shapes. The first keeps some value even when few balls remain. The second puts more weight on time early in the innings. Earlier IPL scores determine how much of each shape to use for every wicket.</p>
    <p id="m-resource-read" class="m-fine"></p>
   </div><figure class="m-figure">
    ${figureTitle("Cost of losing one wicket","Runs")}
@@ -129,6 +188,14 @@ const Methodology=(()=>{
    <input id="m-left" type="range" min="0" max="119" value="60">
    <figcaption id="m-cost-live" aria-live="polite"></figcaption>
   </figure></div>
+  ${more("Compare wicket values across match situations",`
+    <div class="m-columns">
+     <div><h3>Same score, different risk</h3>
+      <p id="m-wicket-contrast"></p>
+      <p>Each cell shows how many future runs a side stands to lose. Pick a value to move the sliders on the curve above. Darker cells indicate a larger loss.</p>
+      <p class="m-fine">The curve learns from first innings. In a chase, the required rate changes expected scoring and dismissal risk, but the target does not directly change the cost of the wicket. A separate curve for chases would test that assumption.</p></div>
+     <figure><div id="m-wicket-map"></div><figcaption id="m-wicket-picked" aria-live="polite"></figcaption></figure>
+    </div>`)}
   <div class="m-columns m-rule">
    <div><h3>Reconstruct a delivery</h3>
     <p>Choose a recorded event from the season above. The score is the state before the delivery. The sequence number includes illegal deliveries.</p>
@@ -144,6 +211,20 @@ const Methodology=(()=>{
    <p class="m-fine">A credited wicket is bowled, caught, caught and bowled, hit wicket, lbw or stumped. Retired hurt, retired not out and absent hurt are excluded from dismissals. Super overs are excluded throughout.</p>
    </div>
   </div>
+  ${more("How the required rate, the clock and the score enter the model",`
+   <div class="m-columns">
+    <div><h3>How urgent is the chase?</h3>
+     <p>Divide the runs needed by legal balls left, then multiply by six. We centre the required rate at eight runs per over and divide by six to express the difference per ball.</p>
+     ${eq("Chase pressure",`q = ${frac("clip(RRR, 0, 24) − 8","6")}`)}
+     <p>The cap of 24 limits the influence of extreme finishes on this term. The model also groups required rates into bands and lets pressure vary with time and wickets lost. It masks revised targets that might have been unknown on the ball.</p>
+     <p>Needing 12 off 6 and 120 off 60 both give <i>q</i> = 0.667. The time interaction <i>q</i> × (1 − <i>B</i>/120) rises from 0.333 with 60 balls left to 0.633 with six. The two situations can therefore produce different expectations.</p>
+    </div><div><h3>How fast is the side scoring?</h3>
+     <p>The tempo calculation starts with 24 runs off 18 balls, equivalent to eight per over. That keeps a single early boundary from dominating the estimate. Its influence fades as the innings develops.</p>
+     ${eq("Scoring tempo",`pace = clip(${frac("score + 24","legal balls used + 18")} − 1.33, −1, 1.5)`)}
+     <p>We also compare the most recent 12 delivery events, including extras, with a reference of 1.33 runs per event. The window covers up to 12 events already played, never the ball being scored.</p>
+     <p class="m-fine">The reference rates, windows and caps are choices about how to represent the match. The regression estimates their effects on scoring and wicket probabilities.</p>
+    </div>
+   </div>`)}
   ${more("How the five expectations are fitted",`
    <div class="m-columns"><div>
     <h3>A forward fit for every season</h3>
@@ -156,7 +237,7 @@ const Methodology=(()=>{
        "ℒ(β) = ∑<sub>t</sub> w<sub>t</sub> [A(η<sub>t</sub>) − y<sub>t</sub> η<sub>t</sub>] + ½ ∑<sub>k</sub> λ<sub>k</sub> β<sub>k</sub>²",
        "A(η) = exp(η) &nbsp; for runs",
        "A(η) = log(1 + exp(η)) &nbsp; for indicators")}
-    <p>The first loss targets the mean without requiring run counts to have Poisson variance. The intercept, context and player effects have separate ridge penalties. For example, identity weights are 155 overall and 290 by phase, scaled by the initial variance of each response. Sparse observations therefore have less influence.</p>
+    <p>The first loss targets the mean without requiring run counts to have Poisson variance. The second term shrinks uncertain coefficients toward zero. It matters most when the model has seen few examples.</p>
    </div><div>
     <h3>What a switch does</h3>
     <p>The model learns both opponents’ histories together. When measuring one player, replace that player’s identity contribution with its training mean. Otherwise a consistently exceptional batter would face a higher benchmark simply for having been exceptional.</p>
@@ -167,6 +248,21 @@ const Methodology=(()=>{
     <p>Interactions remain attached to their own block. Required rate enters with time left and wickets lost. Recent scoring considers the previous 12 events. Ground, batter set, bowler workload and opponent effects vary by phase. The scoring-era term splits at 2023 and can only learn from completed years.</p>
     <p>Changing two switches together can produce a different result from adding two one-switch changes. The exponential and logistic links are nonlinear. Partnership length and balls already faced may themselves reflect good earlier batting.</p>
    </div></div>`)}
+  ${more("Why older seasons count less and rare matchups get less weight",`
+   <div class="m-columns">
+    <div><h3>How much history to keep</h3>
+     <p>A three-season half-life gives more weight to recent tactics while retaining evidence on less common situations. For the wicket curve we use four seasons because its sample contains only qualifying first innings.</p>
+     <div id="m-age-weights"></div>
+     <p class="m-fine">Weights are relative to the most recent completed season. Both half-lives are assumptions. To test them, fit alternative settings on earlier seasons and compare errors on later seasons.</p>
+    </div>
+    <div><h3>Why the penalties differ</h3>
+     <p>The model sees many powerplay deliveries, but fewer from a particular bowler at the death. A larger ridge penalty asks for more evidence before accepting an extreme estimate.</p>
+     ${table(["Selected model terms","Base penalty"],[
+       ["Phase",45],["Wickets lost",90],["Required rate",110],["Balls faced × phase",125],["Opponent",155],
+       ["Partnership length",180],["Recent tempo",200],["Opponent × phase",290],["Ground",370],["Ground × phase",600]])}
+     <p class="m-fine">These values were set by hand. For λ, multiply each by the starting run mean for counts or π(1 − π) for binary outcomes. A penalty of 600 is neither a run value nor a measure of a ground’s importance.</p>
+    </div>
+   </div>`)}
   ${more("How the wicket curve and chase probability are estimated",`
    <div class="m-columns"><div><h3>Remaining resources</h3>
     <p>At the start of each over of a complete, unrevised, 120-ball first innings, record remaining runs, balls and wickets. An all-out innings qualifies. Fit a surface for the sum of the values of all wickets still available.</p>
@@ -183,6 +279,25 @@ const Methodology=(()=>{
     <p>The design includes clipped surplus, depletion, time interactions, additional losses beyond six wickets and target size. A ridge penalty of 35 on squared distance from a structural prior stabilizes early seasons. The terminal after-event value equals the observed result.</p>
     <p>Revised or unknown targets are masked in pre-ball pressure inputs. Team probability swings include extras and other players’ actions. Adding them to WAR would count the same delivery twice.</p></div></div>`)}`);
  }
+ function historicalWeights(year){
+  const ages=[0,1,2,3,4,5,6,9].filter(n=>year-1-n>=2008);
+  $("m-age-weights").innerHTML=ages.length?figureTitle("Weight in the "+year+" fit","Relative to "+(year-1))+
+   table(["Season","Ball model","Wicket curve"],ages.map(n=>[year-1-n,pc(2**(-n/3)),pc(2**(-n/4))])):
+   '<p class="m-fine">The inaugural season uses starting assumptions because there are no earlier IPL seasons.</p>';
+ }
+ function wicketMap(year){
+  const [a,d]=guide.resources[year].resource_coefficients;
+  const value=(h,b)=>a[h-1]*(b/120)**.72+d[h-1]*(b/120)**1.45;
+  const hands=[10,8,6,3,1],balls=[90,60,30,12,6,0];
+  const peak=Math.max(...hands.map(h=>value(h,90)));
+  $("m-wicket-contrast").innerHTML=`With 60 legal balls left, the ${year} curve values a wicket at <b>${fmt(value(8,60))} runs</b> for a team on 90/2. At 90/7 that rises to <b>${fmt(value(3,60))} runs</b>. Losing a wicket costs ${fmt(value(3,60)/value(8,60))} times as much when only three remain.`;
+  $("m-wicket-map").innerHTML=figureTitle("Wickets in hand","Runs lost · "+year)+
+   `<table aria-label="Runs lost by balls left and wickets in hand"><thead><tr><th scope="col">Balls left</th>${hands.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead>
+   <tbody>${balls.map(b=>`<tr><th scope="row">${b}</th>${hands.map(h=>{
+    const cost=value(h,b),shade=cost/peak;
+    return `<td><button data-hands="${h}" data-balls="${b}" style="--shade:${shade};color:${shade>.6?"white":"var(--ink)"}" aria-label="${h} wickets in hand, ${b} balls left, ${fmt(cost)} runs">${fmt(cost)}</button></td>`;
+   }).join("")}</tr>`).join("")}</tbody></table>`;
+ }
  function resourcePlot(){
   const h=+$("m-hands").value,b=+$("m-left").value,source=guide.resources[playerResult.current.year];
   const [a,d]=source.resource_coefficients.map(v=>v[h-1]);
@@ -193,6 +308,8 @@ const Methodology=(()=>{
   const c=cost(b);
   $("m-hands-out").textContent=String(h);
   $("m-left-out").textContent=String(b);
+  for(const el of $("m-wicket-map").querySelectorAll("button"))el.setAttribute("aria-pressed",String(+el.dataset.hands===h&&+el.dataset.balls===b));
+  $("m-wicket-picked").textContent=`Curve selection · ${h} in hand, ${b} legal balls left, ${fmt(c)} runs at stake.`;
   $("m-resource-chart").innerHTML=chart("Estimated wicket value as balls run out. At the selected position it is "+fmt(c)+" runs.",
    Array.from({length:cap/5+1},(_,n)=>line(39,Y(5*n),441,Y(5*n))+label(30,Y(5*n)+4,5*n,"end")).join("")+
    [119,90,60,30,0].map(x=>label(X(x),205,x)).join("")+
@@ -216,17 +333,22 @@ const Methodology=(()=>{
    ${facts([[bat?"Runs off bat / expected":"Charged / expected",actual+" / "+fmt(expected,3)],
     [bat?"Dismissed / expected":"Credited / expected",wicket+" / "+fmt(hazard,4)],["Wicket cost",fmt(cost)+" runs"],
     ["Workload",work+(work?" ball":" balls")+(wides?" · wide":noballs?" · no-ball":"")]])}
-   ${eq("Event credit   /   runs above replacement",`${fmt(runs,3)} ${term(wk,3)} ${term(credit,3)} ≈ <b>${fmt(rar,3)}</b>`)}
+   ${eq("Event credit   /   runs above replacement",
+     `${bat?"Scoring":"Containment"} = ${bat?actual+" − "+fmt(expected,3):fmt(expected,3)+" − "+actual} ≈ ${sign(runs,3)}`,
+     `${bat?"Survival":"Wickets"} = ${fmt(cost)} × (${bat?fmt(hazard,4)+" − "+wicket:wicket+" − "+fmt(hazard,4)}) ≈ ${sign(wk,3)}`,
+     `${fmt(runs,3)} ${term(wk,3)} ${term(credit,3)} ≈ <b>${fmt(rar,3)}</b>`)}
+   ${inn===2&&target>0?`<p class="m-fine">Before the ball, the side needed ${target-Number(score.split("/")[0])} from ${remaining}. Required rate <b>${fmt(6*(target-Number(score.split("/")[0]))/remaining)}</b> per over.</p>`:""}
    <p class="m-fine">Run difference + wicket effect + replacement adjustment. The model uses unrounded expectations.${win?` Chase win probability moved from ${fmt(win[0],1)}% to ${fmt(win[1],1)}%.`:""}</p>`;
  }
  function events(q){
   const select=$("m-event"),prior=select.value;
   select.disabled=!q.turns.length;
-  const preferred=Math.max(0,q.turns.findIndex(t=>t[9]===1));
+  const boundary=q.turns.findIndex(t=>t[0]===1527689&&t[1]===2&&t[2]==="12.1"&&t[3]==="Bat"&&t[8]===4);
+  const preferred=boundary>=0?boundary:Math.max(0,q.turns.findIndex(t=>t[9]===1));
   select.innerHTML=q.turns.map((t,i)=>opt(i,`${q.games.find(g=>g.id===t[0])?.date||t[0]} · ${t[3]} ${t[2]} · ${t[4]}${t[9]?" · wicket":""}`,preferred)).join("");
   if(select.dataset.record===example+season&&prior!=="")select.value=prior;
   select.dataset.record=example+season;
-  showEvent();resourcePlot();
+  historicalWeights(q.current.year);wicketMap(q.current.year);showEvent();resourcePlot();
  }
 
  const active=()=>market.prices.filter(r=>r.status==="eligible");
@@ -660,6 +782,16 @@ const Methodology=(()=>{
    used=+el.dataset.mAll?MAX:0;recalculate();
   };
   $("m-event").onchange=showEvent;
+  const ranks=$("m-all-ranks");
+  ranks.onclick=()=>{
+   const show=$("m-scenarios").classList.toggle("m-show-all");
+   ranks.setAttribute("aria-expanded",String(show));
+   ranks.textContent=show?"Show five largest changes":"Show all 12 changes";
+  };
+  $("m-wicket-map").onclick=e=>{
+   const el=e.target.closest("[data-hands]");if(!el)return;
+   $("m-hands").value=el.dataset.hands;$("m-left").value=el.dataset.balls;resourcePlot();
+  };
   $("m-hands").oninput=$("m-left").oninput=resourcePlot;
   $("m-nominee").onchange=$("m-prospect").onchange=e=>{
    lotNumber=+e.target.value;$("m-nominee").value=$("m-prospect").value=lotNumber;showPrice();showProjection();
@@ -701,7 +833,8 @@ const Methodology=(()=>{
  }
  function jump(){
   const target=chapters.find(([k])=>location.hash==="#method-"+k);
-  if(target)$("method-"+target[0]).scrollIntoView({block:"start"});
+  if(location.hash==="#method-assumptions")$("method-assumptions").scrollIntoView({block:"start"});
+  else if(target)$("method-"+target[0]).scrollIntoView({block:"start"});
   else window.scrollTo(0,0);
   mark();
  }

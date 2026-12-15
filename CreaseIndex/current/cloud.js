@@ -4,7 +4,8 @@ window.CreaseCloud=(()=>{
  const cache=new Map(), pending=new Map();
  let worker,serial=0;
  function load(name){
-  if(!cache.has(name))cache.set(name,fetch("./current/"+name+".json").then(async res=>{
+  const version=["methodology","fe93fd9d-2026","ba607b88-2016"].includes(name)?"?v=4":"";
+  if(!cache.has(name))cache.set(name,fetch("./current/"+name+".json"+version).then(async res=>{
    if(!res.ok||res.redirected)throw Error("Could not open Crease Index. Reload to try again.");
    return res.json();
   }).catch(err=>{cache.delete(name);throw err}));
@@ -12,7 +13,7 @@ window.CreaseCloud=(()=>{
  }
  function calculate(action,args){
   if(!worker){
-   worker=new Worker("./current/impact-worker.js");
+   worker=new Worker("./current/impact-worker.js?v=4");
    worker.onmessage=({data:{id,error,result}})=>{
     const req=pending.get(id);pending.delete(id);
     if(req)error?req.reject(Error(error)):req.resolve(result);

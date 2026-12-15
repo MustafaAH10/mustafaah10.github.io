@@ -172,10 +172,16 @@ async function calculate({action,pid,year,mask}){
   if(row)ranking.push(update(row));
  }
  ranking.sort((a,b)=>b.war-a.war||(a.player<b.player?-1:a.player>b.player?1:0));
- const toggle=Array.from({length:12},(_,j)=>round(summarize(f,year,mask^(1<<j))[indexed.get(pid)].war-current.war,5));
+ const toggle=[];
+ const switches=Array.from({length:12},(_,j)=>{
+  const values=summarize(f,year,mask^(1<<j)),raw=values[indexed.get(pid)].war,war=round(raw);
+  toggle.push(round(raw-current.war,5));
+  const rank=1+ranking.filter(p=>round(values[indexed.get(p.id)].war)>war).length;
+  return {war,rank};
+ });
  const details=split(f,pid,year,mask);
  if(details.games.length>=5)current.band=intervals(details.games);
- return {current,history,ranking,mask,toggle,...details};
+ return {current,history,ranking,mask,toggle,switches,...details};
 }
 self.onmessage=async({data})=>{
  try{self.postMessage({id:data.id,result:await calculate(data)})}
